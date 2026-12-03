@@ -2,9 +2,7 @@
 
 ## Overview
 
-This project extends Project 1 by implementing parallel computing for the sum of squares calculation using Python's multiprocessing module. The goal is to analyze how the number of CPU cores affects execution time, speedup, and efficiency on Great Lakes.
-
-Both serial and parallel implementations perform the same calculation using fixed chunks.
+This project extends Project 1 by parallelizing the sum of squares calculation using Python's multiprocessing module. The goal is to measure how the number of CPU cores affects execution time, speedup, and efficiency on Great Lakes.
 
 ## Setup and Usage
 
@@ -25,6 +23,12 @@ do
 done
 ```
 
+After all benchmark jobs finish, generate the analysis:
+
+```bash
+python analyze.py
+```
+
 ## Methodology
 
 - Problem size: 100,000,000
@@ -34,19 +38,13 @@ done
 - Memory allocation: 1 GB
 - Time limit: 10 minutes
 
-All benchmarks were executed as SLURM batch jobs on Great Lakes. The problem size and chunk boundaries remained constant. Execution times were measured using `time.perf_counter()`, and the results were verified using the sum of squares formula.
+All benchmarks were executed as SLURM batch jobs on Great Lakes. Both implementations used the same problem size and chunk boundaries. Execution times were measured using `time.perf_counter()`.
+
+All 15 trials produced the correct result: `333333338333333350000000`.
 
 ## Performance Results
 
-Speedup and parallel efficiency were calculated using:
-
-$$
-S(p)=\frac{T_1}{T_p}
-$$
-
-$$
-E(p)=\frac{S(p)}{p}
-$$
+Speedup was calculated as the serial execution time divided by the parallel execution time. Efficiency was calculated as speedup divided by the number of cores.
 
 | Cores | Mean Time (s) | Std. Dev. (s) | Speedup | Efficiency |
 |---:|---:|---:|---:|---:|
@@ -56,13 +54,9 @@ $$
 | 8 | 0.9768 | 0.0689 | 5.50x | 68.74% |
 | 16 | 0.4472 | 0.0287 | 12.01x | 75.06% |
 
-![Execution Time](results/execution_time.png)
-
 ![Speedup](results/speedup.png)
 
-![Efficiency](results/efficiency.png)
-
-Execution time decreased from 5.37 seconds to 0.45 seconds, achieving a maximum speedup of 12.01x. Parallel efficiency generally decreased as the number of cores increased, although it improved between 8 and 16 cores. This may be due to differences in compute nodes or system load.
+Execution time decreased as the number of cores increased. With 16 cores, the program achieved a speedup of 12.01x. Efficiency generally decreased as more cores were used, although it improved between 8 and 16 cores.
 
 ## CPU-bound vs. Memory-bound
 
@@ -74,9 +68,9 @@ Execution time decreased from 5.37 seconds to 0.45 seconds, achieving a maximum 
 | 8 | 4s | 16.382s | 40.95 MiB |
 | 16 | 4s | 16.600s | 57.92 MiB |
 
-The results suggest that the program is CPU-bound. The single-core job achieved 94.12% CPU efficiency, and total CPU time remained nearly constant across configurations. Memory usage was relatively low, and the algorithm mainly performs integer multiplication and addition.
+The program appears to be CPU-bound because it mainly performs integer calculations, uses relatively little memory, and benefits from additional CPU cores. The single-core job achieved 94.12% CPU efficiency.
 
-The three serial trials took approximately 16.11 seconds in total, which is consistent with the SLURM elapsed time of 17 seconds. The difference includes environment activation and program startup.
+The three serial trials took approximately 16.11 seconds, compared to the SLURM elapsed time of 17 seconds. The difference includes program startup and environment activation.
 
 ## Amdahl's Law
 
@@ -86,7 +80,7 @@ $$
 S(p)=\frac{1}{(1-f)+f/p}
 $$
 
-The parallel fraction was estimated from the measured serial execution times.
+The parallel fraction was estimated by dividing the computation time by the total serial execution time.
 
 | Section | Mean Time (s) |
 |---|---:|
@@ -95,7 +89,7 @@ The parallel fraction was estimated from the measured serial execution times.
 | Reduction | 0.00000501 |
 | Total | 5.37143325 |
 
-The estimated parallel fraction was 0.99999544, resulting in a theoretical maximum speedup of approximately 219,225.57x.
+The estimated parallel fraction was 0.99999544, giving a theoretical maximum speedup of 219,225.57x.
 
 | Cores | Predicted Speedup | Measured Speedup |
 |---:|---:|---:|
@@ -105,14 +99,14 @@ The estimated parallel fraction was 0.99999544, resulting in a theoretical maxim
 | 8 | 8.00x | 5.50x |
 | 16 | 16.00x | 12.01x |
 
-The measured speedup was lower than predicted because of potential multiprocessing overhead, including process creation, communication, and scheduling. The theoretical maximum is not realistic because the program has only 64 independent chunks and the model excludes parallel overhead.
+The measured speedup was lower than predicted, likely due to multiprocessing overhead. The theoretical maximum is unrealistic because the program has only 64 chunks and Amdahl's Law does not account for parallel overhead.
 
 ## Conclusion
 
-Parallel computing significantly reduced execution time, achieving a 12.01x speedup with 16 cores. The results suggest that the program is CPU-bound, although practical overhead prevents ideal scaling.
+Parallel computing reduced execution time from 5.37 seconds to 0.45 seconds using 16 cores. The results suggest that the program is CPU-bound, but multiprocessing overhead limits its efficiency. Additional trials and different problem sizes could provide a better understanding of its performance.
 
-Using more trials and different problem sizes could improve the reliability of the analysis.
+Raw benchmark data and SLURM logs are available in the `results/` and `logs/` directories.
 
 ## AI Assistance
 
-ChatGPT was used to assist with code implementation, and documentation. 
+ChatGPT was used to assist with code implementation, data analysis, and documentation. For documentation, it helped organize the README, format the results tables, and revise the English.
