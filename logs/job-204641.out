@@ -1,0 +1,4 @@
+Cores: 8, Trial: 1, Time: 1.022318s
+Cores: 8, Trial: 2, Time: 1.010546s
+Cores: 8, Trial: 3, Time: 0.897541s
+Results saved to results/timings-8-204641.csv

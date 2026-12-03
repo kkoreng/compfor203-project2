@@ -1,0 +1,7 @@
+Parallel fraction: 0.99999544
+Theoretical maximum speedup: 219225.57x
+Cores: 1, Time: 5.371433s, Speedup: 1.00x, Efficiency: 100.00%
+Cores: 2, Time: 2.820048s, Speedup: 1.90x, Efficiency: 95.24%
+Cores: 4, Time: 1.467024s, Speedup: 3.66x, Efficiency: 91.54%
+Cores: 8, Time: 0.976802s, Speedup: 5.50x, Efficiency: 68.74%
+Cores: 16, Time: 0.447249s, Speedup: 12.01x, Efficiency: 75.06%

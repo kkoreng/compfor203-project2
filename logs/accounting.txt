@@ -1,0 +1,79 @@
+JobID             State  AllocCPUS    Elapsed   TotalCPU     MaxRSS 
+------------ ---------- ---------- ---------- ---------- ---------- 
+204637        COMPLETED          1   00:00:17  00:16.295            
+204637.batch  COMPLETED          1   00:00:17  00:16.295     26288K 
+204637.exte+  COMPLETED          1   00:00:17   00:00:00            
+Job ID: 204637
+Cluster: greatlakes
+User/Group: heeryunc/heeryunc
+State: COMPLETED (exit code 0)
+Cores: 1
+CPU Utilized: 00:00:16
+CPU Efficiency: 94.12% of 00:00:17 core-walltime
+Job Wall-clock time: 00:00:17
+Memory Utilized: 25.67 MB
+Memory Efficiency: 2.51% of 1.00 GB (1.00 GB/node)
+JobID             State  AllocCPUS    Elapsed   TotalCPU     MaxRSS 
+------------ ---------- ---------- ---------- ---------- ---------- 
+204639        COMPLETED          2   00:00:09  00:16.715            
+204639.batch  COMPLETED          2   00:00:09  00:16.715     41520K 
+204639.exte+  COMPLETED          2   00:00:09   00:00:00            
+Job ID: 204639
+Cluster: greatlakes
+User/Group: heeryunc/heeryunc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 2
+CPU Utilized: 00:00:17
+CPU Efficiency: 94.44% of 00:00:18 core-walltime
+Job Wall-clock time: 00:00:09
+Memory Utilized: 40.55 MB
+Memory Efficiency: 3.96% of 1.00 GB (1.00 GB/node)
+JobID             State  AllocCPUS    Elapsed   TotalCPU     MaxRSS 
+------------ ---------- ---------- ---------- ---------- ---------- 
+204640        COMPLETED          4   00:00:06  00:16.498            
+204640.batch  COMPLETED          4   00:00:06  00:16.498     32004K 
+204640.exte+  COMPLETED          4   00:00:06   00:00:00            
+Job ID: 204640
+Cluster: greatlakes
+User/Group: heeryunc/heeryunc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 4
+CPU Utilized: 00:00:16
+CPU Efficiency: 66.67% of 00:00:24 core-walltime
+Job Wall-clock time: 00:00:06
+Memory Utilized: 31.25 MB
+Memory Efficiency: 3.05% of 1.00 GB (1.00 GB/node)
+JobID             State  AllocCPUS    Elapsed   TotalCPU     MaxRSS 
+------------ ---------- ---------- ---------- ---------- ---------- 
+204641        COMPLETED          8   00:00:04  00:16.382            
+204641.batch  COMPLETED          8   00:00:04  00:16.382     41928K 
+204641.exte+  COMPLETED          8   00:00:04   00:00:00            
+Job ID: 204641
+Cluster: greatlakes
+User/Group: heeryunc/heeryunc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 8
+CPU Utilized: 00:00:16
+CPU Efficiency: 50.00% of 00:00:32 core-walltime
+Job Wall-clock time: 00:00:04
+Memory Utilized: 40.95 MB
+Memory Efficiency: 4.00% of 1.00 GB (1.00 GB/node)
+JobID             State  AllocCPUS    Elapsed   TotalCPU     MaxRSS 
+------------ ---------- ---------- ---------- ---------- ---------- 
+204642        COMPLETED         16   00:00:04  00:16.600            
+204642.batch  COMPLETED         16   00:00:04  00:16.600     59308K 
+204642.exte+  COMPLETED         16   00:00:04   00:00:00            
+Job ID: 204642
+Cluster: greatlakes
+User/Group: heeryunc/heeryunc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 16
+CPU Utilized: 00:00:17
+CPU Efficiency: 26.56% of 00:01:04 core-walltime
+Job Wall-clock time: 00:00:04
+Memory Utilized: 57.92 MB
+Memory Efficiency: 5.66% of 1.00 GB (1.00 GB/node)
