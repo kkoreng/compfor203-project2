@@ -1,0 +1,9 @@
+name: compfor203-project2
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+  - pytest
+  - matplotlib
