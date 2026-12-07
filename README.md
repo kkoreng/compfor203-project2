@@ -1,5 +1,7 @@
 # COMPFOR 203 - Project 2
 
+``📍 University of Michigan``
+
 ## Overview
 
 This project extends Project 1 by comparing serial and parallel sum of squares calculations using Python's multiprocessing module on Great Lakes.
